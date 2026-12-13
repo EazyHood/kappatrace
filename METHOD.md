@@ -31,7 +31,7 @@ The support convention includes equality. The independent [rational audit](tools
 
 ## Measuring and attributing a change
 
-Recorded incentives are divided by their sum per block. All-zero observations make the fit unavailable. For distributions on the union of digests, total variation is one half the sum of absolute differences. Multiplying by 10,000 gives basis points. For example, a transfer of a 1% share from one identity to another gives 100 bp. When one replay has no allocated mass the half-L1 value is a diagnostic only. Avoid interpreting it as a transfer.
+Recorded incentives are divided by their sum per block. All-zero observations make the fit unavailable. For distributions on the union of digests, total variation is one half the sum of absolute differences. Multiplying by 10,000 gives basis points. For example, a transfer of a 1% share from one identity to another gives 100 bp. The calculation adds an extra coordinate for unallocated mass, so a move from full allocation to zero allocation measures 10,000 bp. Treat that case as a failed allocation and investigate the warning before interpreting the change.
 
 For each identity let `f(S)` be its share after replacing a subset S of earlier inputs with later inputs. The three inputs are the masked and normalized weight rows W, eligible active stake S including the eligibility mask, and κ. An absent row contributes zero weight in a hybrid. Each corner renormalizes ranks across the entire subnet. A change to a registration mask therefore belongs to W. A permit change belongs to active stake.
 

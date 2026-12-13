@@ -2,7 +2,7 @@
 
 **2026 Bittensor Global Hackathon · Track 2 · Developer Tools & Infrastructure**
 
-[Open the four-step walkthrough](https://eazyhood.github.io/kappatrace/tour.html) · [Read the method](METHOD.md) · [Run a local check](README.md#use-a-drift-gate)
+[Watch the 50-second demo](https://eazyhood.github.io/kappatrace/demo.html) · [Open the four-step walkthrough](https://eazyhood.github.io/kappatrace/tour.html) · [Read the method](METHOD.md) · [Run a local check](README.md#use-a-drift-gate)
 
 ## The question that starts a review
 

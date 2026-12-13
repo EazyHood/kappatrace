@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KappaTrace · Follow an incentive change</title>
+<meta name="description" content="A fifty-second demonstration of a Bittensor incentive review, with links to repeat each observation locally.">
+<link rel="icon" href="assets/mark.svg">
+<style>
+@font-face{font-family:Plex;src:url(assets/plex-sans.woff2) format("woff2");font-weight:100 700;font-display:swap}
+@font-face{font-family:Mono;src:url(assets/plex-mono.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#10221f;color:#f7f7ee;font:17px/1.5 Plex,system-ui,sans-serif}
+main,header,footer{max-width:1390px;width:92%;margin:auto}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;flex-wrap:wrap}
+header{border-bottom:1px solid #40514c}
+header a:first-child{display:inline-flex;align-items:center;gap:10px;font-size:23px;font-weight:650;letter-spacing:-.04em;color:inherit}
+a{color:#b4efc8;text-decoration-thickness:1px;text-underline-offset:.24em}
+header a{text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid #ffb781;outline-offset:4px}
+h1{font-size:clamp(33px,3.3vw,58px);letter-spacing:-.043em;line-height:1.06;margin:13px 0 28px;font-weight:590}
+main{padding:clamp(24px,5vh,60px) 0 38px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(246px,27%);align-items:start;gap:clamp(24px,3.5vw,56px)}
+video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#071514;box-shadow:0 18px 56px #0003;border-radius:6px}
+small,h2,time,button span:first-child{font:14px/1.5 Mono,monospace;color:#b4efc8}
+h2{margin:0 0 10px;letter-spacing:.03em}
+button{background:none;border:none;border-top:1px solid #40514c;color:inherit;padding:14px 4px;display:grid;grid-template-columns:64px 1fr;width:100%;cursor:pointer;font:inherit;text-align:left;align-items:center}
+button:hover{background:#1c3630}
+button[aria-current]{color:#ffd0ab}
+button[aria-current] span:first-child{color:#ffb781}
+aside p,details p,footer{color:#bed1cb;font-size:16px}
+details{margin-top:26px;border-top:1px solid #40514c;padding-top:18px}
+summary{cursor:pointer;font-weight:580}
+details p{max-width:78ch}
+footer{border-top:1px solid #40514c}
+@media(max-width:900px){.grid{grid-template-columns:1fr}header,footer{padding:16px 0}button{padding:12px 0}header a:last-child{font-size:15px}h1{margin-bottom:20px}details{margin-top:18px}}
+</style>
+</head>
+<body>
+<header><a href="./"><img src="assets/mark.svg" width="37" height="37" alt="">KappaTrace</a><a href="tour.html">Interactive walkthrough ↗</a></header>
+<main>
+<small>PRODUCT FILM &nbsp; / &nbsp; 00:50</small>
+<h1>Why did miner 129 lose the lead?</h1>
+<div class="grid">
+<section aria-label="Film and transcript">
+<video id="player" controls playsinline preload="metadata" poster="assets/cover.jpg" aria-label="KappaTrace demo and product pitch">
+<source src="demo.mp4" type="video/mp4">
+<track src="es.vtt" kind="subtitles" srclang="es" label="Español">
+<a href="demo.mp4">Download the MP4</a>
+</video>
+<details><summary>Read the film transcript</summary>
+<p>The soundtrack is instrumental. All observations are displayed on screen.</p>
+<p><time>00:00</time> At Finney blocks 9,701,729 and 9,708,929, SN19 miner UID 129 goes from 19.034% to 13.520% of modeled incentive share. UID 178 moves into first place.</p>
+<p><time>00:05</time> The replay shows a drop of 551.48 basis points. The weight rows account for this change in the three-factor model. The other inputs are active stake and the consensus threshold.</p>
+<p><time>00:12</time> Inspecting the eight validators shows a single normalized ballot profile at the second block. Changing their relative stakes has a negligible effect. Agreement alone cannot establish common control.</p>
+<p><time>00:20</time> On SN5, raising support from about 50% to 96% reduces modeled redistribution to 1.1887%. Recorded redistribution remains 2.0096%. The replay can use only public votes.</p>
+<p><time>00:30</time> Run <code>npm run sample</code> on SN64. The largest gap from the recorded shares is 0.333 basis points. Modeled redistribution is 69.499 basis points. Both are within the example limits.</p>
+<p><time>00:37</time> Subnet maintainers can capture two blocks, check fit and drift, then export the replay receipt. The CLI is open source. A pilot with five teams and a hosted plan at US$49 per subnet per month are proposals to test.</p>
+<p><time>00:45</time> Open <a href="./?sn=19">the public replay</a> and repeat the comparison.</p>
+</details>
+</section>
+<aside>
+<h2>CHAPTERS</h2>
+<button data-at="0"><span>00:00</span>Two finalized blocks</button>
+<button data-at="5"><span>00:05</span>Find the change</button>
+<button data-at="12.5"><span>00:12</span>Inspect eight votes</button>
+<button data-at="20"><span>00:20</span>Raise the threshold</button>
+<button data-at="30"><span>00:30</span>Check the replay</button>
+<button data-at="37.5"><span>00:37</span>Review a release</button>
+<p>Try the <a href="./?sn=5&amp;k=62914">96% scenario</a> or read the <a href="https://github.com/EazyHood/kappatrace/blob/main/PITCH.md">product brief</a>.</p>
+<p><a href="demo.mp4" download>Download film (MP4)</a></p>
+</aside>
+</div>
+</main>
+<footer><span>EazyHood · 2026 Bittensor Global Hackathon · Track 2</span><a href="https://github.com/EazyHood/kappatrace">Source and reproduction steps ↗</a></footer>
+<script>
+const player=document.getElementById("player"),steps=[...document.querySelectorAll("button[data-at]")];
+for(const button of steps)button.onclick=()=>{player.currentTime=Number(button.dataset.at)+.04;player.play().catch(()=>player.focus())};
+function progress(){
+ const here=steps.filter(b=>Number(b.dataset.at)<=player.currentTime).at(-1);
+ for(const b of steps)if(b===here)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current");
+}
+player.addEventListener("timeupdate",progress);progress();
+</script>
+</body>
+</html>

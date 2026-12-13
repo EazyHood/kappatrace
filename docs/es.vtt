@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.950
+¿Por qué perdió el liderato el minero 129?
+Comparamos dos bloques finalizados de SN19.
+
+00:00:05.000 --> 00:00:08.680
+Su participación estimada en los incentivos
+pasó del 19,034 % al 13,520 %.
+
+00:00:08.750 --> 00:00:12.480
+El modelo atribuye la caída de 551,48
+puntos básicos al cambio en los pesos.
+
+00:00:12.520 --> 00:00:16.210
+En el segundo bloque, los ocho validadores
+asignaron el mismo peso al minero.
+
+00:00:16.250 --> 00:00:19.960
+Cambiar la participación relativa de los
+validadores apenas altera el resultado.
+
+00:00:20.040 --> 00:00:24.860
+En SN5 subimos el umbral de consenso.
+Solo cambia la segunda simulación.
+
+00:00:24.920 --> 00:00:29.960
+Con un umbral del 96 %, se redistribuye
+el 1,1887 %. La red registró el 2,0096 %.
+
+00:00:30.040 --> 00:00:33.700
+En SN64, el modelo se aparta del registro
+en 0,333 puntos básicos como máximo.
+
+00:00:33.760 --> 00:00:37.460
+La redistribución y el error se comparan
+con límites independientes.
+
+00:00:37.520 --> 00:00:41.200
+El equipo de cada subred puede revisar
+dos bloques y exportar el resultado.
+
+00:00:41.250 --> 00:00:44.960
+Proponemos probar la monitorización
+con cinco equipos. El código es abierto.
+
+00:00:45.000 --> 00:00:49.800
+Abre la herramienta y reproduce el análisis
+con los mismos bloques públicos.

@@ -2,9 +2,9 @@
 
 **Explain a change in Bittensor miner incentives at two finalized blocks.** A browser tool and a Node CLI replay the public part of Yuma, compare the result with recorded incentives, and split each miner’s change across validator weight rows, active stake and the consensus threshold κ.
 
-[Open the tool](https://eazyhood.github.io/kappatrace/) · [Walk through four checks](https://eazyhood.github.io/kappatrace/tour.html) · [Model and assumptions](METHOD.md) · [Product brief](PITCH.md)
+[Open the tool](https://eazyhood.github.io/kappatrace/) · [Walk through four checks](https://eazyhood.github.io/kappatrace/tour.html) · [50-second film](https://eazyhood.github.io/kappatrace/demo.html) · [Model and assumptions](METHOD.md) · [Product brief](PITCH.md)
 
-[![KappaTrace walkthrough showing the lead change on SN19](media/rank.jpg)](https://eazyhood.github.io/kappatrace/tour.html)
+[![KappaTrace walkthrough showing the lead change on SN19](docs/assets/cover.jpg)](https://eazyhood.github.io/kappatrace/tour.html)
 
 ## Reproduce a finding
 
@@ -81,4 +81,4 @@ Built by EazyHood for the 2026 Bittensor Global Hackathon, Track 2, Developer To
 
 The model uses public single-mechanism Yuma snapshots and estimates normalized miner shares. It excludes validator dividends, bonds, payouts, private commitments and intervening extrinsics. Read the [limitations](METHOD.md#limitations) before interpreting a gap.
 
-Original project code is under [MIT](LICENSE). The bundled IBM Plex fonts retain their [Sans](docs/assets/OFL-sans.txt) and [Mono](docs/assets/OFL-mono.txt) SIL Open Font Licenses. Public chain observations are documented with block hashes and capture times.
+Original project code is under [MIT](LICENSE). The product film uses real captures of this project, animated views of the same model outputs and an original instrumental score. Its [player](https://eazyhood.github.io/kappatrace/demo.html) includes a transcript and Spanish subtitles. The bundled IBM Plex fonts retain their [Sans](docs/assets/OFL-sans.txt) and [Mono](docs/assets/OFL-mono.txt) SIL Open Font Licenses. Public chain observations are documented with block hashes and capture times.
