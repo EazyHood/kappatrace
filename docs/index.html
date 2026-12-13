@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>KappaTrace · Bittensor incentive replay</title>
+  <meta name="description" content="Compare two Finney epochs, trace miner incentive changes to weights, active stake and κ, then export a reproducible check for CI.">
+  <meta name="theme-color" content="#fafaf7">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" as="font" href="assets/plex-sans.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/plex-mono.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg class="defs" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M3 18V5q0-1 1-1h6l3 3h7q1 0 1 1v3M3 19l3-8h16l-3 9H4q-1 0-1-1Z"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20 14a9 9 0 0 1-10-11A9.1 9.1 0 1 0 20 14Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m10 8h-2M12 22v-2M2 12h2M5 5l1.4 1.4m12.2 12.2L20 20M5 19l1.4-1.4M18 6l1.4-1.4"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.3 2.7Q12 12 12 14m0 2v.1"/></symbol>
+  <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M4 4v6h6m-6 0a8 8 0 1 1 .8 6"/></symbol>
+</defs></svg>
+<a href="#report" class="skip">Skip to the comparison</a>
+<header><div class="wrap bar">
+  <a class="wordmark" href="./"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDQ4IDQ4Ij48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iNDYiIGhlaWdodD0iNDYiIGZpbGw9IiMwNzU2NDciIHJ4PSIxMSIvPjxnIHN0cm9rZS13aWR0aD0iNiIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTkgMzRoM2MxMSAwIDEyLTIwIDIzLTIwaDQiIHN0cm9rZT0iI2IyZjBjOCIvPjxwYXRoIGQ9Ik05IDE0aDNjMTEgMCAxMiAyMCAyMyAyMGg0IiBzdHJva2U9IiNmZmYiLz48L2c+PC9zdmc+Cgo=" width="34" height="34" alt="">KappaTrace</a>
+  <span class="product">Bittensor research tools</span>
+  <nav aria-label="Utilities">
+    <a class="plain walk" href="tour.html">Walkthrough<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <button class="plain" data-dialog="guide"><svg aria-hidden="true"><use href="#help"/></svg><span>Guide</span></button>
+    <a class="plain repo" href="https://github.com/EazyHood/kappatrace" target="_blank" rel="noreferrer">Source<svg aria-hidden="true"><use href="#external"/></svg></a>
+    <button class="plain icon" id="theme" aria-label="Switch to dark theme"><svg aria-hidden="true"><use href="#moon"/></svg></button>
+    <button class="action" data-dialog="importer"><svg aria-hidden="true"><use href="#folder"/></svg>Open files</button>
+  </nav>
+</div></header>
+
+<main class="wrap" id="report">
+  <div class="topline">
+    <div><h1>Incentive replay</h1><p id="period">Comparing public Finney epochs</p></div>
+    <div class="actions">
+      <div class="picker"><label class="sr" for="case">Example subnet</label>
+      <select id="case"><option value="19">SN19 · Large shift</option><option value="64">SN64 · Close ranks</option><option value="5">SN5 · Threshold test</option><option value="56">SN56 · Stable</option><option value="local" hidden disabled>Local captures</option></select>
+      <svg aria-hidden="true"><use href="#down"/></svg></div>
+      <button id="export" class="subtle" disabled><svg aria-hidden="true"><use href="#download"/></svg>Export</button>
+    </div>
+  </div>
+  <noscript>Turn on JavaScript to replay the captures, or use the Node CLI in the repository.</noscript>
+  <div id="status" role="status" class="sr"></div>
+  <div id="problem" class="notice error" role="alert" hidden><span></span><button class="subtle" id="retry">Try again</button></div>
+  <div id="pending" role="status">Loading the two public captures…</div>
+
+  <div id="content" hidden>
+    <section class="strip" aria-label="Comparison summary">
+      <div><span id="comparison-label">Incentive redistributed</span><strong id="tv"></strong></div>
+      <div><span>Recorded on chain</span><strong id="observed"></strong></div>
+      <div><span>Largest replay gap</span><strong id="fit"></strong></div>
+      <div><span>Active validators</span><strong id="vcount"></strong></div>
+      <button class="inline" data-dialog="sources">Block details<svg aria-hidden="true"><use href="#external"/></svg></button>
+    </section>
+    <div id="warnings" class="notice" hidden></div>
+
+    <div class="workspace">
+      <section class="flow" aria-labelledby="flow-title">
+        <div class="charthead"><h2 id="flow-title">Miner rankings</h2>
+          <div class="legend"><span class="gain">Gain</span><span class="loss">Loss</span></div>
+        </div>
+        <div class="columns"><span id="blockA"></span><span id="blockB"></span></div>
+        <div id="ribbons" class="ribbons" role="group" aria-label="Select a miner to see its change. Ribbons join the same miner across blocks."></div>
+        <div class="chartnote"><span id="chartcaption"></span><a href="#ledger" class="inline">View all<svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      </section>
+      <section class="inspector" aria-labelledby="selected" tabindex="-1">
+        <div class="row"><h2 id="selected">Miner</h2><span class="tag" id="selectedtag"></span></div>
+        <div class="total" id="change"></div>
+        <div class="pair" id="pair"></div>
+        <div class="breakdown"><h3>What changed</h3><span>Basis points</span></div>
+        <div id="factors"></div>
+        <p id="explain"></p>
+        <button class="inline" data-dialog="votes">Inspect validator weights<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </section>
+    </div>
+    <section class="experiment" aria-labelledby="scenario-title">
+      <div><h2 id="scenario-title">Test a different consensus</h2><p id="scenario-text"></p><button class="inline" id="stress">Run SN5 at 96% support <svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
+      <div>
+        <div class="row"><label for="kappa">Support threshold κ</label><output id="kout" for="kappa"></output></div>
+        <input id="kappa" type="range" min="1" max="65535" step="1" aria-describedby="scenario-text">
+      </div>
+      <button class="plain" id="reset"><svg aria-hidden="true"><use href="#back"/></svg>Reset</button>
+    </section>
+    <section class="resilience" aria-labelledby="sensitivity">
+      <div><h2 id="sensitivity">Validator agreement</h2><p id="agreement"></p></div>
+      <div><div class="profilebar" id="profilebar" aria-hidden="true"></div><p id="influence"></p></div>
+      <button data-dialog="exposure" class="subtle">Review sensitivity</button>
+    </section>
+    <section id="ledger" aria-labelledby="ledger-title">
+      <div class="row tablehead"><h2 id="ledger-title">Miner details</h2><div class="actions">
+        <div class="search"><label for="find" class="sr">Search by UID</label><svg aria-hidden="true"><use href="#zoom"/></svg><input id="find" type="search" placeholder="Find UID" inputmode="numeric" autocomplete="off" maxlength="6"></div>
+        <div class="picker"><label for="order" class="sr">Sort miners</label><select id="order"><option value="move">Largest change</option><option value="final">Final share</option><option value="uid">UID order</option></select><svg aria-hidden="true"><use href="#down"/></svg></div>
+      </div></div>
+      <div class="scroller"><table><thead><tr><th scope="col">Miner</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Δ bp</th><th scope="col">Weights</th><th scope="col">Stake</th><th scope="col">κ</th><th scope="col">Recorded Δ</th></tr></thead><tbody id="miners"></tbody></table></div>
+      <div class="tablefoot"><span id="pages"></span><div class="actions"><button id="prev" class="subtle">Previous</button><button class="subtle" id="next">Next</button></div></div>
+    </section>
+    <section class="command" id="verify"><div><h2>Check it in CI</h2><p id="commandnote"></p></div>
+      <div><code id="command"></code><button id="copy" class="plain">Copy command</button></div>
+    </section>
+    <footer><a class="inline" href="tour.html">Walkthrough</a> · Calculated in your browser. This model estimates normalized incentive shares. <button class="inline" data-dialog="guide">Assumptions &amp; limits</button></footer>
+  </div>
+</main>
+<dialog id="guide" aria-labelledby="guide-title">
+  <div class="row"><h2 id="guide-title">Reading a replay</h2><button class="plain icon dismiss" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+  <p>KappaTrace compares the share of miner incentives at two finalized Bittensor blocks. It estimates the public Yuma calculation before rewards are paid.</p>
+  <ol>
+    <li><b>Check the gap.</b> Total variation (TV) is half the sum of absolute differences between normalized shares. A replay gap of 1 bp means 0.01 percentage point of the distribution differs from the recorded result.</li>
+    <li><b>Follow a miner.</b> Select either end of a ribbon. The same hotkey digest links both blocks, even when a UID changes. Width tracks share. Each column is ordered within the visible group.</li>
+    <li><b>Read the split.</b> We replay all eight combinations of public weight rows, eligible stake and κ. Each effect averages its marginal change over all six factor orders. The contributions describe the model. They cannot establish causation.</li>
+    <li><b>Change κ.</b> The slider overrides only the second replay. Higher support thresholds can lower a miner’s clipping cap. Recorded values stay fixed.</li>
+  </ol>
+  <h3>Where the model can differ</h3>
+  <p>The chain uses fixed-point math and quantized observations. Captures hold post-step stake and permits. Private pending commits and within-block changes are unavailable. This is a single-mechanism Yuma model. It does not estimate token prices, dividends or payments.</p>
+  <p>Start with SN19 to inspect a change in the top position. For a threshold experiment, run SN5 at 96% support and compare the result with its recorded value.</p>
+  <a class="inline" href="https://www.bittensor.com/docs/internals/consensus" target="_blank" rel="noreferrer">Yuma specification<svg aria-hidden="true"><use href="#external"/></svg></a>
+</dialog>
+<dialog id="importer" aria-labelledby="import-title">
+  <div class="row"><h2 id="import-title">Compare local captures</h2><button class="plain icon dismiss" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+  <p>Select two JSON files from the same subnet, oldest first. Processing stays in this tab. Each file can be up to 16 MiB.</p>
+  <form id="files">
+    <label for="first">Earlier block</label><input id="first" type="file" accept=".json,application/json" aria-describedby="file-error" required>
+    <label for="second">Later block</label><input id="second" type="file" accept=".json,application/json" aria-describedby="file-error" required>
+    <p id="file-error" role="alert" hidden></p>
+    <button class="action" id="load" type="submit">Compare captures</button>
+  </form>
+  <h3>Get a pair from Finney</h3>
+  <p>From the repository root, with the capture dependency installed, run</p>
+  <code>python tools/capture.py --netuid 64 --count 2</code>
+  <a class="inline" href="https://github.com/EazyHood/kappatrace#capture-a-pair" target="_blank" rel="noreferrer">Setup instructions <svg aria-hidden="true"><use href="#external"/></svg></a>
+</dialog>
+<dialog id="sources" aria-labelledby="sources-title">
+  <div class="row"><h2 id="sources-title">Block details</h2><button class="plain icon dismiss" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+  <div id="provenance"></div>
+</dialog>
+<dialog id="exposure" aria-labelledby="exposure-title">
+  <div class="row"><h2 id="exposure-title">Omit one validator</h2><button class="plain icon dismiss" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+  <p id="sensitivity-note"></p>
+  <div class="scroller"><table><thead><tr><th>Omitted UID</th><th>Active stake</th><th>TV change</th></tr></thead><tbody id="omitted"></tbody></table></div>
+  <p>Identical normalized weight rows form one profile, including an empty row if present. Agreement can follow a shared scoring rule. These results cannot establish relationships between operators.</p>
+</dialog>
+<dialog id="votes" aria-labelledby="votes-title">
+  <div class="row"><h2 id="votes-title">Validator weights</h2><button class="plain icon dismiss" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+  <p id="vote-note"></p>
+  <div class="scroller"><table><thead><tr><th>UID</th><th>Stake</th><th>Before</th><th>After</th><th>Clipped</th><th>Rank input</th></tr></thead><tbody id="voters"></tbody></table></div>
+  <p>Stake is each validator’s share of active stake at the later block. Rank input equals that share times the clipped weight. Its sum is normalized across miners to determine incentive.</p>
+</dialog>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

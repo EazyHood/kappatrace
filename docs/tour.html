@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Four checks on an epoch · KappaTrace</title>
+ <meta name="description" content="A guided, interactive comparison of real Bittensor incentive changes on SN19, SN5 and SN64.">
+ <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+ <link rel="preload" href="assets/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="preload" href="assets/plex-mono.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="stylesheet" href="app.css"><link rel="stylesheet" href="tour.css">
+</head>
+<body class="tour">
+ <div class="deck">
+  <div class="mast">
+    <a href="./" class="wordmark"><img width="38" height="38" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDQ4IDQ4Ij48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iNDYiIGhlaWdodD0iNDYiIGZpbGw9IiMwNzU2NDciIHJ4PSIxMSIvPjxnIHN0cm9rZS13aWR0aD0iNiIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTkgMzRoM2MxMSAwIDEyLTIwIDIzLTIwaDQiIHN0cm9rZT0iI2IyZjBjOCIvPjxwYXRoIGQ9Ik05IDE0aDNjMTEgMCAxMiAyMCAyMyAyMGg0IiBzdHJva2U9IiNmZmYiLz48L2c+PC9zdmc+Cgo=" alt="">KappaTrace</a>
+    <span>Bittensor · Finney</span>
+    <a href="./" id="workspace">Open replay <span aria-hidden="true">↗</span></a>
+  </div>
+  <main>
+   <section class="copy">
+    <p id="eyebrow"></p>
+    <h1 id="title" tabindex="-1">Reading the captures…</h1>
+    <p id="body"></p>
+    <a href="./" id="investigate" hidden>Inspect this comparison <span aria-hidden="true">→</span></a>
+   </section>
+   <div id="figure"></div>
+  </main>
+  <div class="foot">
+    <strong id="page" aria-live="polite"></strong>
+    <nav aria-label="Walkthrough steps">
+      <button data-step="1">Rank</button>
+      <button data-step="2">Explain</button>
+      <button data-step="3">Simulate</button>
+      <button data-step="4">Verify</button>
+    </nav>
+    <button class="action" id="advance">Next step <span aria-hidden="true">→</span></button>
+  </div>
+ </div>
+ <script type="module" src="tour.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "kappatrace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local attribution of changes in Bittensor miner incentives",
+  "type": "module",
+  "bin": { "kappatrace": "bin/kappa.mjs" },
+  "engines": {"node": ">=20"},
+  "scripts": {
+    "test": "node tools/bundle.mjs --check && node --test test/*.test.mjs",
+    "offline": "node tools/bundle.mjs --offline=offline",
+    "sample": "node bin/kappa.mjs diff docs/snapshots/sn64-9715003.json docs/snapshots/sn64-9715363.json --fit-over-bp 2 --fail-over-bp 75",
+    "serve": "python -m http.server 8124 --bind 127.0.0.1 --directory docs"
+  },
+  "license": "MIT"
+}
